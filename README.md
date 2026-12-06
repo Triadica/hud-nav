@@ -28,7 +28,7 @@ let
 
 ## 开发与验证
 
-需要 Node.js 24、Yarn 4.18.0、官方 Calcit 0.58.2 和 Caps 0.1.2：
+需要 Node.js 24、Yarn 4.18.0、官方 Calcit 0.61.0 和 Caps 0.1.2：
 
 ```sh
 caps --strict --ci
