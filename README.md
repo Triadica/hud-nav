@@ -4,7 +4,7 @@ Respo 的标签导航组件，演示站：http://repo.tiye.me/Triadica/hud-nav/ 
 
 ## 使用者需要注意
 
-当前源码配对 Calcit / JavaScript runtime **0.60.1**、Respo **0.20.7**、UI **0.16.12** 与 JS FFI **0.2.34**。消费者升级时需要统一依赖、重新安装并生成 JS。源码声明为候选 `0.0.19`，选用已发布依赖时请核对 Git tag。
+当前源码配对 Calcit / JavaScript runtime **0.61.0**、Respo **0.20.7**、UI **0.16.12** 与 JS FFI **0.2.34**。消费者升级时需要统一依赖、重新安装并生成 JS。源码声明为候选 `0.0.20`，选用已发布依赖时请核对 Git tag。
 
 `comp-hud-nav` 仍接收当前 Tag 和 `List<TabItem>`。点击派发具名 `Op :tab next`，消费者继续把 entry 的 `dispatch-op` 槽绑定到 `hud-nav.schema/Op`。组件内部使用 Respo 的 `ChildPair` 渲染有键子项，并通过 `Option` 表达未选中标签没有内联颜色。标签顺序、字符串键和选中颜色保持原样。
 
