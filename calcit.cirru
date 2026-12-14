@@ -103,14 +103,12 @@
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op)
             reset! *store $ updater @*store op
+            render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn schema/Op (-> Unit) (:features :state)
+          :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (render-app!)
-            add-watch! *store :changes $ fn (s prev) (render-app!)
-            println "|App started."
-            , &unit
+          :code $ quote $ defn main! () (render-app!) (println "|App started.") &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
