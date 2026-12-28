@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |hud-nav
   :entries $ {} $ :default
-    {} (:init-fn 'hud-nav.main/main!) (:mode :js) (:reload-fn 'hud-nav.main/reload!) (:target :browser)
-      :modules $ [] |respo.calcit/ |respo-ui.calcit/
+    {} (:init-fn 'hud-nav.main/main!) (:reload-fn 'hud-nav.main/reload!) (:target :browser)
+      :modules $ []
       :type-slots $ {} $ :dispatch-op 'hud-nav.schema/Op
   :files $ {}
     'hud-nav.comp $ %{} 'FileEntry
@@ -149,7 +149,7 @@
             :code $ quote $ let
                 original $ hud-nav.schema/Store :tab :a
                 restored $ hud-nav.schema/Store :tab :c
-                invalid-op $ format-cirru-edn $ :: :tab |wrong
+                invalid-op "|%:: :tab |wrong"
               assert= (hud-nav.schema/Store :tab :b)
                 updater original $ parse-cirru-edn-as
                   format-cirru-edn $ hud-nav.schema/Op :tab :b
@@ -157,8 +157,8 @@
               assert= restored $ updater original $ parse-cirru-edn-as
                 format-cirru-edn $ hud-nav.schema/Op :hydrate-storage restored
                 , 'hud-nav.schema/Op
-              assert= :rejected $ try
-                do (parse-cirru-edn-as invalid-op 'hud-nav.schema/Op) :accepted
-                fn (message) :rejected
+              assert= :rejected $ match (try-parse-cirru-edn-as invalid-op 'hud-nav.schema/Op)
+                (:ok _op) :accepted
+                (:err _message) :rejected
       :ns $ %{} 'NsEntry $ :code
         quote $ ns hud-nav.updater
