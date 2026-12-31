@@ -12,6 +12,6 @@
     "build": "yarn compile && vite build",
     "release": "yarn build"
   },
-  "version": "0.0.20",
+  "version": "0.0.28",
   "packageManager": "yarn@4.18.0"
 }
